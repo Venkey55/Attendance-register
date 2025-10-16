@@ -1,25 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
 
-function App() {
+const students = [
+  { id: 1, name: "Alice" },
+  { id: 2, name: "Bob" },
+  { id: 3, name: "Charlie" }
+];
+
+function AttendanceTracker() {
+  const [presentStudents, setPresentStudents] = useState([]);
+
+  const handleCheckboxChange = (id) => {
+    setPresentStudents(prev =>
+      prev.includes(id)
+        ? prev.filter(studentId => studentId !== id)
+        : [...prev, id]
+    );
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h2>Attendance Tracker</h2>
+      <ul>
+        {students.map(student => (
+          <li key={student.id}>
+            <label>
+              <input
+                type="checkbox"
+                checked={presentStudents.includes(student.id)}
+                onChange={() => handleCheckboxChange(student.id)}
+              />
+              {student.name}
+            </label>
+          </li>
+        ))}
+      </ul>
+      <p>Present Count: {presentStudents.length}</p>
     </div>
   );
 }
 
-export default App;
+export default AttendanceTracker;
